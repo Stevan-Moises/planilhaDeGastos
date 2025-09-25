@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- Meta tags básicas -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>Planilha de Gastos Online - Controle Financeiro Pessoal Gratuito</title>
+    <meta name="description"
+        content="Controle suas finanças pessoais com nossa planilha online gratuita. Gerencie gastos fixos e variáveis, defina orçamentos, acompanhe histórico mensal e faça backup dos dados. 100% gratuito e privado.">
+    <meta name="keywords"
+        content="planilha gastos, controle financeiro, orçamento pessoal, gastos mensais, finanças pessoais, planilha online, controle de gastos, economia doméstica">
+    <meta name="author" content="Planilha de Gastos Online">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Portuguese">
+    <meta name="revisit-after" content="7 days">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://planilha-gastos.com/">
+    <meta property="og:title" content="Planilha de Gastos Online - Controle Financeiro Pessoal">
+    <meta property="og:description"
+        content="Gerencie suas finanças pessoais de forma simples e gratuita. Controle gastos, defina orçamentos e acompanhe sua evolução financeira.">
+    <meta property="og:image" content="https://planilha-gastos.com/og-image.jpg">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Planilha de Gastos Online">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://planilha-gastos.com/">
+    <meta property="twitter:title" content="Planilha de Gastos Online - Controle Financeiro Pessoal">
+    <meta property="twitter:description"
+        content="Gerencie suas finanças pessoais de forma simples e gratuita. Controle gastos, defina orçamentos e acompanhe sua evolução financeira.">
+    <meta property="twitter:image" content="https://planilha-gastos.com/twitter-image.jpg">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://planilha-gastos.com/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./src/css/estilos.css">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Planilha de Gastos Online",
+        "description": "Aplicação web gratuita para controle financeiro pessoal, gestão de gastos e orçamento mensal",
+        "url": "https://planilha-gastos.com/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "BRL"
+        },
+        "featureList": [
+            "Controle de gastos fixos e variáveis",
+            "Gestão de orçamento mensal",
+            "Histórico financeiro",
+            "Backup e restauração de dados",
+            "Interface responsiva"
+        ],
+        "author": {
+            "@type": "Organization",
+            "name": "Planilha de Gastos Online"
+        }
+    }
+    </script>
+
+</head>
+
+<body>
+    <!-- Schema.org structured data -->
+    <div itemscope itemtype="https://schema.org/WebApplication" style="display: none;">
+        <span itemprop="name">Planilha de Gastos Online</span>
+        <span itemprop="description">Aplicação web gratuita para controle financeiro pessoal</span>
+        <span itemprop="applicationCategory">FinanceApplication</span>
+        <span itemprop="operatingSystem">Web Browser</span>
+    </div>
+
+    <div class="container">
+        <!-- Header principal -->
+        <header role="banner">
+            <h1>
+                <i class="fas fa-calculator" aria-hidden="true"></i>
+                Planilha de Gastos Online
+            </h1>
+            <p class="subtitulo">Controle suas finanças pessoais de forma simples e eficiente</p>
+        </header>
+
+        <!-- Navegação principal -->
+        <nav role="navigation" aria-label="Navegação principal">
+            <div class="card">
+                <div class="d-flex justify-between align-center gap-md" style="flex-wrap: wrap;">
+                    <div class="d-flex gap-sm" style="flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="mostrarSecao('orcamento')"
+                            aria-describedby="orcamento-desc">
+                            <i class="fas fa-piggy-bank" aria-hidden="true"></i>
+                            Orçamento
+                        </button>
+                        <button class="btn btn-primary" onclick="mostrarSecao('gastos')" aria-describedby="gastos-desc">
+                            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                            Gastos
+                        </button>
+                        <button class="btn btn-primary" onclick="mostrarSecao('historico')"
+                            aria-describedby="historico-desc">
+                            <i class="fas fa-history" aria-hidden="true"></i>
+                            Histórico
+                        </button>
+                        <button class="btn btn-primary" onclick="mostrarSecao('feedback')"
+                            aria-describedby="feedback-desc">
+                            <i class="fas fa-comments" aria-hidden="true"></i>
+                            Feedback
+                        </button>
+                    </div>
+                    <div class="d-flex gap-sm" style="flex-wrap: wrap;">
+                        <button class="btn btn-secondary" onclick="exportarDados()" aria-describedby="export-desc">
+                            <i class="fas fa-download" aria-hidden="true"></i>
+                            Exportar
+                        </button>
+                        <button class="btn btn-secondary" onclick="importarDados()" aria-describedby="import-desc">
+                            <i class="fas fa-upload" aria-hidden="true"></i>
+                            Importar
+                        </button>
+                        <button class="btn btn-danger" onclick="resetarDados()" aria-describedby="reset-desc">
+                            <i class="fas fa-trash" aria-hidden="true"></i>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Descrições para acessibilidade -->
+                <div class="sr-only">
+                    <div id="orcamento-desc">Gerenciar orçamento mensal e visualizar progresso</div>
+                    <div id="gastos-desc">Adicionar e gerenciar gastos fixos e variáveis</div>
+                    <div id="historico-desc">Visualizar histórico de meses anteriores</div>
+                    <div id="feedback-desc">Enviar sugestões e melhorias para o sistema</div>
+                    <div id="export-desc">Fazer backup dos dados em arquivo JSON</div>
+                    <div id="import-desc">Restaurar dados de um arquivo de backup</div>
+                    <div id="reset-desc">Apagar todos os dados do sistema</div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Cards de resumo -->
+        <section class="resumo-cards" role="region" aria-label="Resumo financeiro">
+            <article class="resumo-card">
+                <i class="fas fa-wallet valor-neutro" aria-hidden="true"></i>
+                <h3>Orçamento</h3>
+                <div class="valor valor-neutro" id="resumo-orcamento">R$ 0,00</div>
+            </article>
+
+            <article class="resumo-card">
+                <i class="fas fa-home valor-perigo" aria-hidden="true"></i>
+                <h3>Gastos Fixos</h3>
+                <div class="valor valor-negativo" id="resumo-fixos">R$ 0,00</div>
+            </article>
+
+            <article class="resumo-card">
+                <i class="fas fa-shopping-bag valor-perigo" aria-hidden="true"></i>
+                <h3>Gastos Variáveis</h3>
+                <div class="valor valor-negativo" id="resumo-variaveis">R$ 0,00</div>
+            </article>
+
+            <article class="resumo-card">
+                <i class="fas fa-chart-line valor-positivo" aria-hidden="true"></i>
+                <h3>Saldo</h3>
+                <div class="valor" id="resumo-saldo">R$ 0,00</div>
+            </article>
+        </section>
+
+        <!-- Barra de progresso do orçamento -->
+        <section class="card" role="region" aria-label="Progresso do orçamento">
+            <h2>
+                <i class="fas fa-chart-pie" aria-hidden="true"></i>
+                Progresso do Orçamento
+            </h2>
+            <div class="progress-container" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" id="progress-bar" style="width: 0%">
+                    <span class="progress-text" id="progress-text">0%</span>
+                </div>
+            </div>
+            <p class="text-center mt-md" id="progress-info">Você gastou R$ 0,00 de R$ 0,00</p>
+        </section>
+
+        <!-- Seção Orçamento -->
+        <section id="secao-orcamento" class="card" role="region" aria-label="Gestão de orçamento">
+            <h2>
+                <i class="fas fa-piggy-bank" aria-hidden="true"></i>
+                Orçamento Mensal
+            </h2>
+            <form id="form-orcamento" onsubmit="definirOrcamento(event)" novalidate>
+                <div class="form-group">
+                    <label for="valor-orcamento">Valor do Orçamento/Salário (R$)</label>
+                    <input type="number" id="valor-orcamento" step="0.01" min="0" required
+                        aria-describedby="orcamento-help" placeholder="Ex: 3000.00">
+                    <small id="orcamento-help" class="text-muted">Digite sua renda mensal ou orçamento
+                        disponível</small>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save" aria-hidden="true"></i>
+                    Definir Orçamento
+                </button>
+            </form>
+        </section>
+
+        <!-- Seção Gastos -->
+        <section id="secao-gastos" class="d-none" role="region" aria-label="Gestão de gastos">
+            <div class="grid grid-2">
+                <!-- Gastos Fixos -->
+                <article class="card">
+                    <h2>
+                        <i class="fas fa-home" aria-hidden="true"></i>
+                        Gastos Fixos
+                    </h2>
+                    <form id="form-gasto-fixo" onsubmit="adicionarGasto(event, 'fixo')" novalidate>
+                        <div class="form-group">
+                            <label for="nome-fixo">Nome do Gasto</label>
+                            <input type="text" id="nome-fixo" required
+                                placeholder="Ex: Aluguel, Internet, Financiamento" aria-describedby="nome-fixo-help">
+                            <small id="nome-fixo-help" class="text-muted">Despesas que se repetem todo mês</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="valor-fixo">Valor (R$)</label>
+                            <input type="number" id="valor-fixo" step="0.01" min="0" required placeholder="0.00">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus" aria-hidden="true"></i>
+                            Adicionar Gasto Fixo
+                        </button>
+                    </form>
+
+                    <div class="gastos-lista mt-lg" id="lista-gastos-fixos" role="list"
+                        aria-label="Lista de gastos fixos">
+                        <!-- Gastos fixos serão inseridos aqui -->
+                    </div>
+                </article>
+
+                <!-- Gastos Variáveis -->
+                <article class="card">
+                    <h2>
+                        <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+                        Gastos Variáveis
+                    </h2>
+                    <form id="form-gasto-variavel" onsubmit="adicionarGasto(event, 'variavel')" novalidate>
+                        <div class="form-group">
+                            <label for="nome-variavel">Nome do Gasto</label>
+                            <input type="text" id="nome-variavel" required
+                                placeholder="Ex: Supermercado, Combustível, Lazer"
+                                aria-describedby="nome-variavel-help">
+                            <small id="nome-variavel-help" class="text-muted">Despesas ocasionais ou que variam de
+                                valor</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="valor-variavel">Valor (R$)</label>
+                            <input type="number" id="valor-variavel" step="0.01" min="0" required placeholder="0.00">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus" aria-hidden="true"></i>
+                            Adicionar Gasto Variável
+                        </button>
+                    </form>
+
+                    <div class="gastos-lista mt-lg" id="lista-gastos-variaveis" role="list"
+                        aria-label="Lista de gastos variáveis">
+                        <!-- Gastos variáveis serão inseridos aqui -->
+                    </div>
+                </article>
+            </div>
+
+            <!-- Ações do mês -->
+            <div class="card mt-lg">
+                <h2>
+                    <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                    Ações do Mês
+                </h2>
+                <div class="d-flex gap-sm" style="flex-wrap: wrap;">
+                    <button class="btn btn-success" onclick="abrirModalFecharMes()" aria-describedby="fechar-mes-desc">
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                        Fechar Mês
+                    </button>
+                    <button class="btn btn-secondary" onclick="limparGastosAtuais()"
+                        aria-describedby="limpar-gastos-desc">
+                        <i class="fas fa-broom" aria-hidden="true"></i>
+                        Limpar Gastos Atuais
+                    </button>
+                </div>
+                <div class="sr-only">
+                    <div id="fechar-mes-desc">Salvar dados de um mês específico no histórico</div>
+                    <div id="limpar-gastos-desc">Remover todos os gastos do mês atual</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Feedback -->
+        <section id="secao-feedback" class="d-none" role="region" aria-label="Feedback e sugestões">
+            <div class="card">
+                <h2>
+                    <i class="fas fa-comments" aria-hidden="true"></i>
+                    Feedback e Sugestões
+                </h2>
+                <p class="text-muted mb-lg">
+                    Sua opinião é muito importante! Compartilhe suas ideias, sugestões de melhorias ou reporte
+                    problemas.
+                    Vamos tornar esta ferramenta ainda melhor juntos! 🚀
+                </p>
+
+                <form id="form-feedback" onsubmit="enviarFeedback(event)" novalidate>
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label for="feedback-nome">Seu Nome</label>
+                            <input type="text" id="feedback-nome" required placeholder="Digite seu nome"
+                                aria-describedby="nome-help">
+                            <small id="nome-help" class="text-muted">Como podemos te chamar?</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedback-email">Seu Email</label>
+                            <input type="email" id="feedback-email" required placeholder="seu@email.com"
+                                aria-describedby="email-help">
+                            <small id="email-help" class="text-muted">Para podermos responder você</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback-tipo">Tipo de Feedback</label>
+                        <select id="feedback-tipo" required aria-describedby="tipo-help">
+                            <option value="">Selecione o tipo</option>
+                            <option value="sugestao">💡 Sugestão de Melhoria</option>
+                            <option value="nova-funcionalidade">✨ Nova Funcionalidade</option>
+                            <option value="problema">🐛 Reportar Problema</option>
+                            <option value="elogio">👏 Elogio</option>
+                            <option value="outro">💬 Outro</option>
+                        </select>
+                        <small id="tipo-help" class="text-muted">Isso nos ajuda a categorizar melhor seu
+                            feedback</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback-assunto">Assunto</label>
+                        <input type="text" id="feedback-assunto" required placeholder="Resumo do seu feedback"
+                            aria-describedby="assunto-help">
+                        <small id="assunto-help" class="text-muted">Um título curto para seu feedback</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback-mensagem">Sua Mensagem</label>
+                        <textarea id="feedback-mensagem" required rows="6"
+                            placeholder="Descreva detalhadamente sua sugestão, problema ou feedback..."
+                            aria-describedby="mensagem-help"
+                            style="width: 100%; padding: 12px; border: 2px solid var(--cor-cinza-claro); border-radius: var(--border-radius-normal); font-family: var(--fonte-principal); font-size: var(--fonte-md); resize: vertical; min-height: 120px; transition: var(--transicao-focus);"></textarea>
+                        <small id="mensagem-help" class="text-muted">Quanto mais detalhes, melhor poderemos te
+                            ajudar!</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback-avaliacao">Como você avalia nossa ferramenta?</label>
+                        <div class="d-flex gap-sm align-center" style="flex-wrap: wrap;">
+                            <div class="avaliacao-estrelas" role="radiogroup" aria-labelledby="feedback-avaliacao">
+                                <input type="radio" id="star5" name="avaliacao" value="5" style="display: none;">
+                                <label for="star5" class="estrela" onclick="selecionarEstrela(5)"
+                                    aria-label="5 estrelas">⭐</label>
+
+                                <input type="radio" id="star4" name="avaliacao" value="4" style="display: none;">
+                                <label for="star4" class="estrela" onclick="selecionarEstrela(4)"
+                                    aria-label="4 estrelas">⭐</label>
+
+                                <input type="radio" id="star3" name="avaliacao" value="3" style="display: none;">
+                                <label for="star3" class="estrela" onclick="selecionarEstrela(3)"
+                                    aria-label="3 estrelas">⭐</label>
+
+                                <input type="radio" id="star2" name="avaliacao" value="2" style="display: none;">
+                                <label for="star2" class="estrela" onclick="selecionarEstrela(2)"
+                                    aria-label="2 estrelas">⭐</label>
+
+                                <input type="radio" id="star1" name="avaliacao" value="1" style="display: none;">
+                                <label for="star1" class="estrela" onclick="selecionarEstrela(1)"
+                                    aria-label="1 estrela">⭐</label>
+                            </div>
+                            <span id="avaliacao-texto" class="text-muted fs-sm">Clique nas estrelas para avaliar</span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-center">
+                        <button type="submit" class="btn btn-primary" style="min-width: 200px;">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            Enviar Feedback
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Seção Histórico -->
+        <section id="secao-historico" class="d-none" role="region" aria-label="Histórico financeiro">
+            <div class="card">
+                <h2>
+                    <i class="fas fa-history" aria-hidden="true"></i>
+                    Histórico de Meses
+                </h2>
+
+                <!-- Filtros -->
+                <div class="filtros">
+                    <label for="filtro-ano">Filtrar por ano:</label>
+                    <select id="filtro-ano" onchange="filtrarHistorico()" aria-describedby="filtro-help">
+                        <option value="">Todos os anos</option>
+                    </select>
+                    <small id="filtro-help" class="text-muted">Selecione um ano para filtrar o histórico</small>
+                </div>
+
+                <div id="lista-historico" role="list" aria-label="Lista do histórico mensal">
+                    <!-- Histórico será inserido aqui -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal para detalhes do histórico -->
+        <div id="modal-historico" class="modal" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title" class="modal-title">Detalhes do Mês</h3>
+                    <button class="close" onclick="fecharModal('modal-historico')" aria-label="Fechar modal">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div id="modal-historico-content">
+                    <!-- Conteúdo será inserido aqui -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para edição de histórico -->
+        <div id="modal-edicao" class="modal" role="dialog" aria-labelledby="modal-edicao-title" aria-hidden="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-edicao-title" class="modal-title">Editar Mês</h3>
+                    <button class="close" onclick="fecharModal('modal-edicao')" aria-label="Fechar modal">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div id="modal-edicao-content">
+                    <!-- Conteúdo será inserido aqui -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para fechar mês -->
+        <div id="modal-fechar-mes" class="modal" role="dialog" aria-labelledby="modal-fechar-mes-title"
+            aria-hidden="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-fechar-mes-title" class="modal-title">Fechar Mês</h3>
+                    <button class="close" onclick="fecharModal('modal-fechar-mes')" aria-label="Fechar modal">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <form id="form-fechar-mes" onsubmit="fecharMesComData(event)" novalidate>
+                    <div class="form-group">
+                        <label for="data-fechamento">Selecione o mês e ano para fechamento:</label>
+                        <input type="month" id="data-fechamento" required aria-describedby="data-fechamento-help">
+                        <small id="data-fechamento-help" class="text-muted">Escolha o mês que deseja fechar no
+                            histórico</small>
+                    </div>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                        <strong>Atenção:</strong> Os gastos atuais serão salvos para o mês selecionado. Se já existir um
+                        registro para este mês, ele será sobrescrito.
+                    </div>
+                    <div class="d-flex gap-sm justify-end">
+                        <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-fechar-mes')">
+                            <i class="fas fa-times" aria-hidden="true"></i>
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            Confirmar Fechamento
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Input oculto para importação -->
+        <input type="file" id="input-importar" accept=".json" style="display: none;"
+            onchange="processarImportacao(event)">
+
+
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="rodape" role="contentinfo">
+        <div class="container">
+            <div class="rodape-content">
+                <div class="rodape-info">
+                    <h3>
+                        <i class="fas fa-calculator" aria-hidden="true"></i>
+                        Planilha de Gastos Online
+                    </h3>
+                    <p>Controle financeiro pessoal simples, gratuito e eficiente.</p>
+                    <div class="rodape-features">
+                        <span><i class="fas fa-check" aria-hidden="true"></i> 100% Gratuito</span>
+                        <span><i class="fas fa-shield-alt" aria-hidden="true"></i> Dados Privados</span>
+                        <span><i class="fas fa-mobile-alt" aria-hidden="true"></i> Responsivo</span>
+                        <span><i class="fas fa-download" aria-hidden="true"></i> Backup Local</span>
+                    </div>
+                </div>
+
+                <div class="rodape-links">
+                    <h4>Funcionalidades</h4>
+                    <ul>
+                        <li><i class="fas fa-piggy-bank" aria-hidden="true"></i> Gestão de Orçamento</li>
+                        <li><i class="fas fa-home" aria-hidden="true"></i> Gastos Fixos</li>
+                        <li><i class="fas fa-shopping-bag" aria-hidden="true"></i> Gastos Variáveis</li>
+                        <li><i class="fas fa-history" aria-hidden="true"></i> Histórico Mensal</li>
+                        <li><i class="fas fa-chart-pie" aria-hidden="true"></i> Relatórios Visuais</li>
+                    </ul>
+                </div>
+
+                <div class="rodape-contato">
+                    <h4>Contato & Suporte</h4>
+                    <p>Tem dúvidas ou sugestões?</p>
+                    <button class="btn btn-secondary btn-pequeno" onclick="mostrarSecao('feedback')"
+                        style="margin-bottom: 1rem;">
+                        <i class="fas fa-comments" aria-hidden="true"></i>
+                        Enviar Feedback
+                    </button>
+                    <div class="rodape-stats">
+                        <small class="text-muted">
+                            <i class="fas fa-users" aria-hidden="true"></i>
+                            Ajudando pessoas a organizarem suas finanças desde 2025
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rodape-bottom">
+                <div class="rodape-copyright">
+                    <p>
+                        &copy; 2025 <strong>Stevan Moises</strong>. Todos os direitos reservados.
+                    </p>
+                    <p class="fs-sm text-muted">
+                        Desenvolvido com muito <i class="fa-solid fa-mug-hot"></i> para ajudar no seu
+                        controle financeiro.
+                    </p>
+                </div>
+
+                <div class="rodape-tech">
+                    <small class="text-muted">
+                        <i class="fas fa-code" aria-hidden="true"></i>
+                        Feito com HTML5, CSS3 e JavaScript
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmação de Feedback -->
+    <div id="modal-feedback-sucesso" class="modal" role="dialog" aria-labelledby="modal-feedback-title"
+        aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-feedback-title" class="modal-title">
+                    <i class="fas fa-check-circle text-success" aria-hidden="true"></i>
+                    Feedback Enviado!
+                </h3>
+                <button class="close" onclick="fecharModal('modal-feedback-sucesso')" aria-label="Fechar modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="text-center">
+                <div class="mb-lg">
+                    <i class="fas fa-paper-plane"
+                        style="font-size: 4rem; color: var(--cor-sucesso); margin-bottom: 1rem;" aria-hidden="true"></i>
+                    <h4>Obrigado pelo seu feedback! 🎉</h4>
+                    <p class="text-muted">
+                        Sua mensagem foi enviada com sucesso. Valorizamos muito sua opinião e
+                        trabalharemos para implementar suas sugestões.
+                    </p>
+                </div>
+
+                <div class="alert alert-success">
+                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                    <strong>Próximos passos:</strong><br>
+                    • Analisaremos seu feedback cuidadosamente<br>
+                    • Responderemos por email se necessário<br>
+                    • Implementaremos melhorias baseadas em suas sugestões
+                </div>
+
+                <button class="btn btn-primary" onclick="fecharModal('modal-feedback-sucesso')">
+                    <i class="fas fa-thumbs-up" aria-hidden="true"></i>
+                    Perfeito!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./src/js/script.js"></script>
+</body>
+
+</html>
