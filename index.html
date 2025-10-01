@@ -14,8 +14,6 @@
         content="planilha gastos, controle financeiro, orçamento pessoal, gastos mensais, finanças pessoais, planilha online, controle de gastos, economia doméstica">
     <meta name="author" content="Planilha de Gastos Online">
     <meta name="robots" content="index, follow">
-    <meta name="language" content="Portuguese">
-    <meta name="revisit-after" content="7 days">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -39,16 +37,17 @@
     <link rel="canonical" href="https://planilha-gastos.com/">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
-    <link rel="apple-touch-icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+    <link rel="shortcut icon" href="./src/img/Logo.png" type="image/x-icon">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Preconnect para performance -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 
     <!-- CSS -->
     <link rel="stylesheet" href="./src/css/estilos.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
@@ -90,59 +89,61 @@
         <span itemprop="operatingSystem">Web Browser</span>
     </div>
 
-    <div class="container">
+    <div class="container-principal">
         <!-- Header principal -->
-        <header role="banner">
+        <header role="banner" class="cabecalho-principal">
             <h1>
                 <i class="fas fa-calculator" aria-hidden="true"></i>
                 Planilha de Gastos Online
             </h1>
-            <p class="subtitulo">Controle suas finanças pessoais de forma simples e eficiente</p>
+            <p class="subtitulo-principal">Controle suas finanças pessoais de forma simples e eficiente</p>
         </header>
 
         <!-- Navegação principal -->
         <nav role="navigation" aria-label="Navegação principal">
-            <div class="card">
-                <div class="d-flex justify-between align-center gap-md" style="flex-wrap: wrap;">
-                    <div class="d-flex gap-sm" style="flex-wrap: wrap;">
-                        <button class="btn btn-primary" onclick="mostrarSecao('orcamento')"
-                            aria-describedby="orcamento-desc">
-                            <i class="fas fa-piggy-bank" aria-hidden="true"></i>
-                            Orçamento
-                        </button>
-                        <button class="btn btn-primary" onclick="mostrarSecao('gastos')" aria-describedby="gastos-desc">
-                            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
-                            Gastos
-                        </button>
-                        <button class="btn btn-primary" onclick="mostrarSecao('historico')"
-                            aria-describedby="historico-desc">
-                            <i class="fas fa-history" aria-hidden="true"></i>
-                            Histórico
-                        </button>
-                        <button class="btn btn-primary" onclick="mostrarSecao('feedback')"
-                            aria-describedby="feedback-desc">
-                            <i class="fas fa-comments" aria-hidden="true"></i>
-                            Feedback
-                        </button>
-                    </div>
-                    <div class="d-flex gap-sm" style="flex-wrap: wrap;">
-                        <button class="btn btn-secondary" onclick="exportarDados()" aria-describedby="export-desc">
-                            <i class="fas fa-download" aria-hidden="true"></i>
-                            Exportar
-                        </button>
-                        <button class="btn btn-secondary" onclick="importarDados()" aria-describedby="import-desc">
-                            <i class="fas fa-upload" aria-hidden="true"></i>
-                            Importar
-                        </button>
-                        <button class="btn btn-danger" onclick="resetarDados()" aria-describedby="reset-desc">
-                            <i class="fas fa-trash" aria-hidden="true"></i>
-                            Reset
-                        </button>
-                    </div>
+            <div class="cartao-conteudo">
+                <!-- Navegação por abas -->
+                <div class="navegacao-abas">
+                    <button class="aba-menu ativa" onclick="mostrarSecao('orcamento')"
+                        aria-describedby="orcamento-desc">
+                        <i class="fas fa-piggy-bank" aria-hidden="true"></i>
+                        <span>Orçamento</span>
+                    </button>
+                    <button class="aba-menu" onclick="mostrarSecao('gastos')" aria-describedby="gastos-desc">
+                        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                        <span>Gastos</span>
+                    </button>
+                    <button class="aba-menu" onclick="mostrarSecao('historico')" aria-describedby="historico-desc">
+                        <i class="fas fa-history" aria-hidden="true"></i>
+                        <span>Histórico</span>
+                    </button>
+                    <button class="aba-menu" onclick="mostrarSecao('feedback')" aria-describedby="feedback-desc">
+                        <i class="fas fa-comments" aria-hidden="true"></i>
+                        <span>Feedback</span>
+                    </button>
+                </div>
+
+                <!-- Botões de ação -->
+                <div class="container-acoes-navegacao">
+                    <button class="botao-acao botao-secundario botao-navegacao" onclick="exportarDados()"
+                        aria-describedby="export-desc">
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                        <span class="texto-botao">Exportar</span>
+                    </button>
+                    <button class="botao-acao botao-secundario botao-navegacao" onclick="importarDados()"
+                        aria-describedby="import-desc">
+                        <i class="fas fa-upload" aria-hidden="true"></i>
+                        <span class="texto-botao">Importar</span>
+                    </button>
+                    <button class="botao-acao botao-perigo botao-navegacao" onclick="resetarDados()"
+                        aria-describedby="reset-desc">
+                        <i class="fas fa-trash" aria-hidden="true"></i>
+                        <span class="texto-botao">Reset</span>
+                    </button>
                 </div>
 
                 <!-- Descrições para acessibilidade -->
-                <div class="sr-only">
+                <div class="apenas-leitores">
                     <div id="orcamento-desc">Gerenciar orçamento mensal e visualizar progresso</div>
                     <div id="gastos-desc">Adicionar e gerenciar gastos fixos e variáveis</div>
                     <div id="historico-desc">Visualizar histórico de meses anteriores</div>
@@ -155,61 +156,62 @@
         </nav>
 
         <!-- Cards de resumo -->
-        <section class="resumo-cards" role="region" aria-label="Resumo financeiro">
-            <article class="resumo-card">
+        <section class="container-cartoes-resumo" role="region" aria-label="Resumo financeiro">
+            <article class="cartao-estatistica">
                 <i class="fas fa-wallet valor-neutro" aria-hidden="true"></i>
                 <h3>Orçamento</h3>
-                <div class="valor valor-neutro" id="resumo-orcamento">R$ 0,00</div>
+                <div class="valor-monetario valor-neutro" id="resumo-orcamento">R$ 0,00</div>
             </article>
 
-            <article class="resumo-card">
+            <article class="cartao-estatistica">
                 <i class="fas fa-home valor-perigo" aria-hidden="true"></i>
                 <h3>Gastos Fixos</h3>
-                <div class="valor valor-negativo" id="resumo-fixos">R$ 0,00</div>
+                <div class="valor-monetario valor-negativo" id="resumo-fixos">R$ 0,00</div>
             </article>
 
-            <article class="resumo-card">
+            <article class="cartao-estatistica">
                 <i class="fas fa-shopping-bag valor-perigo" aria-hidden="true"></i>
                 <h3>Gastos Variáveis</h3>
-                <div class="valor valor-negativo" id="resumo-variaveis">R$ 0,00</div>
+                <div class="valor-monetario valor-negativo" id="resumo-variaveis">R$ 0,00</div>
             </article>
 
-            <article class="resumo-card">
+            <article class="cartao-estatistica">
                 <i class="fas fa-chart-line valor-positivo" aria-hidden="true"></i>
                 <h3>Saldo</h3>
-                <div class="valor" id="resumo-saldo">R$ 0,00</div>
+                <div class="valor-monetario" id="resumo-saldo">R$ 0,00</div>
             </article>
         </section>
 
         <!-- Barra de progresso do orçamento -->
-        <section class="card" role="region" aria-label="Progresso do orçamento">
+        <section class="cartao-conteudo" role="region" aria-label="Progresso do orçamento">
             <h2>
                 <i class="fas fa-chart-pie" aria-hidden="true"></i>
                 Progresso do Orçamento
             </h2>
-            <div class="progress-container" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                <div class="progress-bar" id="progress-bar" style="width: 0%">
-                    <span class="progress-text" id="progress-text">0%</span>
+            <div class="container-barra-progresso" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                aria-valuemax="100">
+                <div class="indicador-progresso" id="barra-progresso" style="width: 0%">
+                    <span class="rotulo-progresso" id="texto-progresso">0%</span>
                 </div>
             </div>
-            <p class="text-center mt-md" id="progress-info">Você gastou R$ 0,00 de R$ 0,00</p>
+            <p class="texto-centro margem-topo-md" id="info-progresso">Você gastou R$ 0,00 de R$ 0,00</p>
         </section>
 
         <!-- Seção Orçamento -->
-        <section id="secao-orcamento" class="card" role="region" aria-label="Gestão de orçamento">
+        <section id="secao-orcamento" class="cartao-conteudo" role="region" aria-label="Gestão de orçamento">
             <h2>
                 <i class="fas fa-piggy-bank" aria-hidden="true"></i>
                 Orçamento Mensal
             </h2>
-            <form id="form-orcamento" onsubmit="definirOrcamento(event)" novalidate>
-                <div class="form-group">
-                    <label for="valor-orcamento">Valor do Orçamento/Salário (R$)</label>
-                    <input type="number" id="valor-orcamento" step="0.01" min="0" required
+            <form id="formulario-orcamento" onsubmit="definirOrcamento(event)" novalidate>
+                <div class="grupo-campo-formulario">
+                    <label class="rotulo-campo" for="valor-orcamento">Valor do Orçamento/Salário (R$)</label>
+                    <input class="campo-entrada" type="number" id="valor-orcamento" step="0.01" min="0" required
                         aria-describedby="orcamento-help" placeholder="Ex: 3000.00">
-                    <small id="orcamento-help" class="text-muted">Digite sua renda mensal ou orçamento
+                    <small id="orcamento-help" class="texto-muted">Digite sua renda mensal ou orçamento
                         disponível</small>
                 </div>
-                <button type="submit" class="btn btn-primary">
+                <button type="submit" class="botao-acao botao-principal">
                     <i class="fas fa-save" aria-hidden="true"></i>
                     Definir Orçamento
                 </button>
@@ -217,63 +219,65 @@
         </section>
 
         <!-- Seção Gastos -->
-        <section id="secao-gastos" class="d-none" role="region" aria-label="Gestão de gastos">
-            <div class="grid grid-2">
+        <section id="secao-gastos" class="oculto" role="region" aria-label="Gestão de gastos">
+            <div class="grade-layout grade-duas-colunas">
                 <!-- Gastos Fixos -->
-                <article class="card">
+                <article class="cartao-conteudo">
                     <h2>
                         <i class="fas fa-home" aria-hidden="true"></i>
                         Gastos Fixos
                     </h2>
-                    <form id="form-gasto-fixo" onsubmit="adicionarGasto(event, 'fixo')" novalidate>
-                        <div class="form-group">
-                            <label for="nome-fixo">Nome do Gasto</label>
-                            <input type="text" id="nome-fixo" required
+                    <form id="formulario-gasto-fixo" onsubmit="adicionarGasto(event, 'fixo')" novalidate>
+                        <div class="grupo-campo-formulario">
+                            <label class="rotulo-campo" for="nome-fixo">Nome do Gasto</label>
+                            <input class="campo-entrada" type="text" id="nome-fixo" required
                                 placeholder="Ex: Aluguel, Internet, Financiamento" aria-describedby="nome-fixo-help">
-                            <small id="nome-fixo-help" class="text-muted">Despesas que se repetem todo mês</small>
+                            <small id="nome-fixo-help" class="texto-muted">Despesas que se repetem todo mês</small>
                         </div>
-                        <div class="form-group">
-                            <label for="valor-fixo">Valor (R$)</label>
-                            <input type="number" id="valor-fixo" step="0.01" min="0" required placeholder="0.00">
+                        <div class="grupo-campo-formulario">
+                            <label class="rotulo-campo" for="valor-fixo">Valor (R$)</label>
+                            <input class="campo-entrada" type="number" id="valor-fixo" step="0.01" min="0" required
+                                placeholder="0.00">
                         </div>
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="botao-acao botao-principal">
                             <i class="fas fa-plus" aria-hidden="true"></i>
                             Adicionar Gasto Fixo
                         </button>
                     </form>
 
-                    <div class="gastos-lista mt-lg" id="lista-gastos-fixos" role="list"
+                    <div class="container-lista-gastos margem-topo-lg" id="lista-gastos-fixos" role="list"
                         aria-label="Lista de gastos fixos">
                         <!-- Gastos fixos serão inseridos aqui -->
                     </div>
                 </article>
 
                 <!-- Gastos Variáveis -->
-                <article class="card">
+                <article class="cartao-conteudo">
                     <h2>
                         <i class="fas fa-shopping-bag" aria-hidden="true"></i>
                         Gastos Variáveis
                     </h2>
-                    <form id="form-gasto-variavel" onsubmit="adicionarGasto(event, 'variavel')" novalidate>
-                        <div class="form-group">
-                            <label for="nome-variavel">Nome do Gasto</label>
-                            <input type="text" id="nome-variavel" required
+                    <form id="formulario-gasto-variavel" onsubmit="adicionarGasto(event, 'variavel')" novalidate>
+                        <div class="grupo-campo-formulario">
+                            <label class="rotulo-campo" for="nome-variavel">Nome do Gasto</label>
+                            <input class="campo-entrada" type="text" id="nome-variavel" required
                                 placeholder="Ex: Supermercado, Combustível, Lazer"
                                 aria-describedby="nome-variavel-help">
-                            <small id="nome-variavel-help" class="text-muted">Despesas ocasionais ou que variam de
+                            <small id="nome-variavel-help" class="texto-muted">Despesas ocasionais ou que variam de
                                 valor</small>
                         </div>
-                        <div class="form-group">
-                            <label for="valor-variavel">Valor (R$)</label>
-                            <input type="number" id="valor-variavel" step="0.01" min="0" required placeholder="0.00">
+                        <div class="grupo-campo-formulario">
+                            <label class="rotulo-campo" for="valor-variavel">Valor (R$)</label>
+                            <input class="campo-entrada" type="number" id="valor-variavel" step="0.01" min="0" required
+                                placeholder="0.00">
                         </div>
-                        <button type="submit" class="btn btn-primary">
+                        <button type="submit" class="botao-acao botao-principal">
                             <i class="fas fa-plus" aria-hidden="true"></i>
                             Adicionar Gasto Variável
                         </button>
                     </form>
 
-                    <div class="gastos-lista mt-lg" id="lista-gastos-variaveis" role="list"
+                    <div class="container-lista-gastos margem-topo-lg" id="lista-gastos-variaveis" role="list"
                         aria-label="Lista de gastos variáveis">
                         <!-- Gastos variáveis serão inseridos aqui -->
                     </div>
@@ -281,23 +285,24 @@
             </div>
 
             <!-- Ações do mês -->
-            <div class="card mt-lg">
+            <div class="cartao-conteudo margem-topo-lg">
                 <h2>
                     <i class="fas fa-calendar-check" aria-hidden="true"></i>
                     Ações do Mês
                 </h2>
-                <div class="d-flex gap-sm" style="flex-wrap: wrap;">
-                    <button class="btn btn-success" onclick="abrirModalFecharMes()" aria-describedby="fechar-mes-desc">
+                <div class="flex espaco-sm" style="flex-wrap: wrap;">
+                    <button class="botao-acao botao-sucesso" onclick="abrirModalFecharMes()"
+                        aria-describedby="fechar-mes-desc">
                         <i class="fas fa-lock" aria-hidden="true"></i>
                         Fechar Mês
                     </button>
-                    <button class="btn btn-secondary" onclick="limparGastosAtuais()"
+                    <button class="botao-acao botao-secundario" onclick="limparGastosAtuais()"
                         aria-describedby="limpar-gastos-desc">
                         <i class="fas fa-broom" aria-hidden="true"></i>
                         Limpar Gastos Atuais
                     </button>
                 </div>
-                <div class="sr-only">
+                <div class="apenas-leitores">
                     <div id="fechar-mes-desc">Salvar dados de um mês específico no histórico</div>
                     <div id="limpar-gastos-desc">Remover todos os gastos do mês atual</div>
                 </div>
@@ -305,38 +310,38 @@
         </section>
 
         <!-- Seção Feedback -->
-        <section id="secao-feedback" class="d-none" role="region" aria-label="Feedback e sugestões">
-            <div class="card">
+        <section id="secao-feedback" class="oculto" role="region" aria-label="Feedback e sugestões">
+            <div class="cartao-conteudo">
                 <h2>
                     <i class="fas fa-comments" aria-hidden="true"></i>
                     Feedback e Sugestões
                 </h2>
-                <p class="text-muted mb-lg">
+                <p class="texto-muted margem-baixo-lg">
                     Sua opinião é muito importante! Compartilhe suas ideias, sugestões de melhorias ou reporte
                     problemas.
                     Vamos tornar esta ferramenta ainda melhor juntos! 🚀
                 </p>
 
-                <form id="form-feedback" onsubmit="enviarFeedback(event)" novalidate>
-                    <div class="grid grid-2">
-                        <div class="form-group">
-                            <label for="feedback-nome">Seu Nome</label>
-                            <input type="text" id="feedback-nome" required placeholder="Digite seu nome"
-                                aria-describedby="nome-help">
-                            <small id="nome-help" class="text-muted">Como podemos te chamar?</small>
+                <form id="formulario-feedback" onsubmit="enviarFeedback(event)" novalidate>
+                    <div class="grade-layout grade-duas-colunas">
+                        <div class="grupo-campo-formulario">
+                            <label class="rotulo-campo" for="feedback-nome">Seu Nome</label>
+                            <input class="campo-entrada" type="text" id="feedback-nome" required
+                                placeholder="Digite seu nome" aria-describedby="nome-help">
+                            <small id="nome-help" class="texto-muted">Como podemos te chamar?</small>
                         </div>
 
-                        <div class="form-group">
-                            <label for="feedback-email">Seu Email</label>
-                            <input type="email" id="feedback-email" required placeholder="seu@email.com"
-                                aria-describedby="email-help">
-                            <small id="email-help" class="text-muted">Para podermos responder você</small>
+                        <div class="grupo-campo-formulario">
+                            <label class="rotulo-campo" for="feedback-email">Seu Email</label>
+                            <input class="campo-entrada" type="email" id="feedback-email" required
+                                placeholder="seu@email.com" aria-describedby="email-help">
+                            <small id="email-help" class="texto-muted">Para podermos responder você</small>
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label for="feedback-tipo">Tipo de Feedback</label>
-                        <select id="feedback-tipo" required aria-describedby="tipo-help">
+                    <div class="grupo-campo-formulario">
+                        <label class="rotulo-campo" for="feedback-tipo">Tipo de Feedback</label>
+                        <select class="campo-selecao" id="feedback-tipo" required aria-describedby="tipo-help">
                             <option value="">Selecione o tipo</option>
                             <option value="sugestao">💡 Sugestão de Melhoria</option>
                             <option value="nova-funcionalidade">✨ Nova Funcionalidade</option>
@@ -344,31 +349,31 @@
                             <option value="elogio">👏 Elogio</option>
                             <option value="outro">💬 Outro</option>
                         </select>
-                        <small id="tipo-help" class="text-muted">Isso nos ajuda a categorizar melhor seu
+                        <small id="tipo-help" class="texto-muted">Isso nos ajuda a categorizar melhor seu
                             feedback</small>
                     </div>
 
-                    <div class="form-group">
-                        <label for="feedback-assunto">Assunto</label>
-                        <input type="text" id="feedback-assunto" required placeholder="Resumo do seu feedback"
-                            aria-describedby="assunto-help">
-                        <small id="assunto-help" class="text-muted">Um título curto para seu feedback</small>
+                    <div class="grupo-campo-formulario">
+                        <label class="rotulo-campo" for="feedback-assunto">Assunto</label>
+                        <input class="campo-entrada" type="text" id="feedback-assunto" required
+                            placeholder="Resumo do seu feedback" aria-describedby="assunto-help">
+                        <small id="assunto-help" class="texto-muted">Um título curto para seu feedback</small>
                     </div>
 
-                    <div class="form-group">
-                        <label for="feedback-mensagem">Sua Mensagem</label>
+                    <div class="grupo-campo-formulario">
+                        <label class="rotulo-campo" for="feedback-mensagem">Sua Mensagem</label>
                         <textarea id="feedback-mensagem" required rows="6"
                             placeholder="Descreva detalhadamente sua sugestão, problema ou feedback..."
                             aria-describedby="mensagem-help"
                             style="width: 100%; padding: 12px; border: 2px solid var(--cor-cinza-claro); border-radius: var(--border-radius-normal); font-family: var(--fonte-principal); font-size: var(--fonte-md); resize: vertical; min-height: 120px; transition: var(--transicao-focus);"></textarea>
-                        <small id="mensagem-help" class="text-muted">Quanto mais detalhes, melhor poderemos te
+                        <small id="mensagem-help" class="texto-muted">Quanto mais detalhes, melhor poderemos te
                             ajudar!</small>
                     </div>
 
-                    <div class="form-group">
-                        <label for="feedback-avaliacao">Como você avalia nossa ferramenta?</label>
-                        <div class="d-flex gap-sm align-center" style="flex-wrap: wrap;">
-                            <div class="avaliacao-estrelas" role="radiogroup" aria-labelledby="feedback-avaliacao">
+                    <div class="grupo-campo-formulario">
+                        <label class="rotulo-campo" for="feedback-avaliacao">Como você avalia nossa ferramenta?</label>
+                        <div class="flex espaco-sm alinhar-centro" style="flex-wrap: wrap;">
+                            <div class="estrelas-avaliacao" role="radiogroup" aria-labelledby="feedback-avaliacao">
                                 <input type="radio" id="star5" name="avaliacao" value="5" style="display: none;">
                                 <label for="star5" class="estrela" onclick="selecionarEstrela(5)"
                                     aria-label="5 estrelas">⭐</label>
@@ -389,12 +394,13 @@
                                 <label for="star1" class="estrela" onclick="selecionarEstrela(1)"
                                     aria-label="1 estrela">⭐</label>
                             </div>
-                            <span id="avaliacao-texto" class="text-muted fs-sm">Clique nas estrelas para avaliar</span>
+                            <span id="avaliacao-texto" class="texto-muted fonte-sm">Clique nas estrelas para
+                                avaliar</span>
                         </div>
                     </div>
 
-                    <div class="d-flex justify-center">
-                        <button type="submit" class="btn btn-primary" style="min-width: 200px;">
+                    <div class="flex justificar-centro">
+                        <button type="submit" class="botao-acao botao-principal" style="min-width: 200px;">
                             <i class="fas fa-paper-plane" aria-hidden="true"></i>
                             Enviar Feedback
                         </button>
@@ -404,8 +410,8 @@
         </section>
 
         <!-- Seção Histórico -->
-        <section id="secao-historico" class="d-none" role="region" aria-label="Histórico financeiro">
-            <div class="card">
+        <section id="secao-historico" class="oculto" role="region" aria-label="Histórico financeiro">
+            <div class="cartao-conteudo">
                 <h2>
                     <i class="fas fa-history" aria-hidden="true"></i>
                     Histórico de Meses
@@ -414,10 +420,11 @@
                 <!-- Filtros -->
                 <div class="filtros">
                     <label for="filtro-ano">Filtrar por ano:</label>
-                    <select id="filtro-ano" onchange="filtrarHistorico()" aria-describedby="filtro-help">
+                    <select class="campo-selecao" id="filtro-ano" onchange="filtrarHistorico()"
+                        aria-describedby="filtro-help">
                         <option value="">Todos os anos</option>
                     </select>
-                    <small id="filtro-help" class="text-muted">Selecione um ano para filtrar o histórico</small>
+                    <small id="filtro-help" class="texto-muted">Selecione um ano para filtrar o histórico</small>
                 </div>
 
                 <div id="lista-historico" role="list" aria-label="Lista do histórico mensal">
@@ -427,63 +434,65 @@
         </section>
 
         <!-- Modal para detalhes do histórico -->
-        <div id="modal-historico" class="modal" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 id="modal-title" class="modal-title">Detalhes do Mês</h3>
-                    <button class="close" onclick="fecharModal('modal-historico')" aria-label="Fechar modal">
+        <div id="modal-historico" class="modal" role="dialog" aria-labelledby="titulo-modal" aria-hidden="true">
+            <div class="conteudo-modal">
+                <div class="cabecalho-modal">
+                    <h3 id="titulo-modal" class="titulo-modal">Detalhes do Mês</h3>
+                    <button class="fechar" onclick="fecharModal('modal-historico')" aria-label="Fechar modal">
                         <i class="fas fa-times" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div id="modal-historico-content">
+                <div id="conteudo-modal-historico">
                     <!-- Conteúdo será inserido aqui -->
                 </div>
             </div>
         </div>
 
         <!-- Modal para edição de histórico -->
-        <div id="modal-edicao" class="modal" role="dialog" aria-labelledby="modal-edicao-title" aria-hidden="true">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 id="modal-edicao-title" class="modal-title">Editar Mês</h3>
-                    <button class="close" onclick="fecharModal('modal-edicao')" aria-label="Fechar modal">
+        <div id="modal-edicao" class="modal" role="dialog" aria-labelledby="titulo-modal-edicao" aria-hidden="true">
+            <div class="conteudo-modal">
+                <div class="cabecalho-modal">
+                    <h3 id="titulo-modal-edicao" class="titulo-modal">Editar Mês</h3>
+                    <button class="fechar" onclick="fecharModal('modal-edicao')" aria-label="Fechar modal">
                         <i class="fas fa-times" aria-hidden="true"></i>
                     </button>
                 </div>
-                <div id="modal-edicao-content">
+                <div id="conteudo-modal-edicao">
                     <!-- Conteúdo será inserido aqui -->
                 </div>
             </div>
         </div>
 
         <!-- Modal para fechar mês -->
-        <div id="modal-fechar-mes" class="modal" role="dialog" aria-labelledby="modal-fechar-mes-title"
+        <div id="modal-fechar-mes" class="modal" role="dialog" aria-labelledby="titulo-modal-fechar-mes"
             aria-hidden="true">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h3 id="modal-fechar-mes-title" class="modal-title">Fechar Mês</h3>
-                    <button class="close" onclick="fecharModal('modal-fechar-mes')" aria-label="Fechar modal">
+            <div class="conteudo-modal">
+                <div class="cabecalho-modal">
+                    <h3 id="titulo-modal-fechar-mes" class="titulo-modal">Fechar Mês</h3>
+                    <button class="fechar" onclick="fecharModal('modal-fechar-mes')" aria-label="Fechar modal">
                         <i class="fas fa-times" aria-hidden="true"></i>
                     </button>
                 </div>
-                <form id="form-fechar-mes" onsubmit="fecharMesComData(event)" novalidate>
-                    <div class="form-group">
-                        <label for="data-fechamento">Selecione o mês e ano para fechamento:</label>
-                        <input type="month" id="data-fechamento" required aria-describedby="data-fechamento-help">
-                        <small id="data-fechamento-help" class="text-muted">Escolha o mês que deseja fechar no
+                <form id="formulario-fechar-mes" onsubmit="fecharMesComData(event)" novalidate>
+                    <div class="grupo-campo-formulario">
+                        <label class="rotulo-campo" for="data-fechamento">Selecione o mês e ano para fechamento:</label>
+                        <input class="campo-entrada" type="month" id="data-fechamento" required
+                            aria-describedby="data-fechamento-help">
+                        <small id="data-fechamento-help" class="texto-muted">Escolha o mês que deseja fechar no
                             histórico</small>
                     </div>
-                    <div class="alert alert-warning">
+                    <div class="alerta alerta-aviso">
                         <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
                         <strong>Atenção:</strong> Os gastos atuais serão salvos para o mês selecionado. Se já existir um
                         registro para este mês, ele será sobrescrito.
                     </div>
-                    <div class="d-flex gap-sm justify-end">
-                        <button type="button" class="btn btn-secondary" onclick="fecharModal('modal-fechar-mes')">
+                    <div class="flex espaco-sm justificar-fim">
+                        <button type="button" class="botao-acao botao-secundario"
+                            onclick="fecharModal('modal-fechar-mes')">
                             <i class="fas fa-times" aria-hidden="true"></i>
                             Cancelar
                         </button>
-                        <button type="submit" class="btn btn-success">
+                        <button type="submit" class="botao-acao botao-sucesso">
                             <i class="fas fa-lock" aria-hidden="true"></i>
                             Confirmar Fechamento
                         </button>
@@ -501,15 +510,15 @@
 
     <!-- Rodapé -->
     <footer class="rodape" role="contentinfo">
-        <div class="container">
-            <div class="rodape-content">
-                <div class="rodape-info">
+        <div class="container-principal">
+            <div class="conteudo-rodape">
+                <div class="info-rodape">
                     <h3>
                         <i class="fas fa-calculator" aria-hidden="true"></i>
                         Planilha de Gastos Online
                     </h3>
                     <p>Controle financeiro pessoal simples, gratuito e eficiente.</p>
-                    <div class="rodape-features">
+                    <div class="recursos-rodape">
                         <span><i class="fas fa-check" aria-hidden="true"></i> 100% Gratuito</span>
                         <span><i class="fas fa-shield-alt" aria-hidden="true"></i> Dados Privados</span>
                         <span><i class="fas fa-mobile-alt" aria-hidden="true"></i> Responsivo</span>
@@ -517,7 +526,7 @@
                     </div>
                 </div>
 
-                <div class="rodape-links">
+                <div class="links-rodape">
                     <h4>Funcionalidades</h4>
                     <ul>
                         <li><i class="fas fa-piggy-bank" aria-hidden="true"></i> Gestão de Orçamento</li>
@@ -528,16 +537,16 @@
                     </ul>
                 </div>
 
-                <div class="rodape-contato">
+                <div class="contato-rodape">
                     <h4>Contato & Suporte</h4>
                     <p>Tem dúvidas ou sugestões?</p>
-                    <button class="btn btn-secondary btn-pequeno" onclick="mostrarSecao('feedback')"
+                    <button class="botao-acao botao-secundario botao-compacto" onclick="mostrarSecao('feedback')"
                         style="margin-bottom: 1rem;">
                         <i class="fas fa-comments" aria-hidden="true"></i>
                         Enviar Feedback
                     </button>
-                    <div class="rodape-stats">
-                        <small class="text-muted">
+                    <div class="estatisticas-rodape">
+                        <small class="texto-muted">
                             <i class="fas fa-users" aria-hidden="true"></i>
                             Ajudando pessoas a organizarem suas finanças desde 2025
                         </small>
@@ -545,19 +554,19 @@
                 </div>
             </div>
 
-            <div class="rodape-bottom">
-                <div class="rodape-copyright">
+            <div class="fundo-rodape">
+                <div class="copyright-rodape">
                     <p>
                         &copy; 2025 <strong>Stevan Moises</strong>. Todos os direitos reservados.
                     </p>
-                    <p class="fs-sm text-muted">
-                        Desenvolvido com muito <i class="fa-solid fa-mug-hot"></i> para ajudar no seu
-                        controle financeiro.
+                    <p class="fonte-sm texto-muted">
+                        Desenvolvido com muito <i class="fa-solid fa-mug-hot"></i> para ajudar
+                        no seu controle financeiro.
                     </p>
                 </div>
 
-                <div class="rodape-tech">
-                    <small class="text-muted">
+                <div class="tecnologia-rodape">
+                    <small class="texto-muted">
                         <i class="fas fa-code" aria-hidden="true"></i>
                         Feito com HTML5, CSS3 e JavaScript
                     </small>
@@ -567,30 +576,30 @@
     </footer>
 
     <!-- Modal de Confirmação de Feedback -->
-    <div id="modal-feedback-sucesso" class="modal" role="dialog" aria-labelledby="modal-feedback-title"
+    <div id="modal-feedback-sucesso" class="modal" role="dialog" aria-labelledby="titulo-modal-feedback"
         aria-hidden="true">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 id="modal-feedback-title" class="modal-title">
-                    <i class="fas fa-check-circle text-success" aria-hidden="true"></i>
+        <div class="conteudo-modal">
+            <div class="cabecalho-modal">
+                <h3 id="titulo-modal-feedback" class="titulo-modal">
+                    <i class="fas fa-check-circle texto-sucesso" aria-hidden="true"></i>
                     Feedback Enviado!
                 </h3>
-                <button class="close" onclick="fecharModal('modal-feedback-sucesso')" aria-label="Fechar modal">
+                <button class="fechar" onclick="fecharModal('modal-feedback-sucesso')" aria-label="Fechar modal">
                     <i class="fas fa-times" aria-hidden="true"></i>
                 </button>
             </div>
-            <div class="text-center">
-                <div class="mb-lg">
+            <div class="texto-centro">
+                <div class="margem-baixo-lg">
                     <i class="fas fa-paper-plane"
                         style="font-size: 4rem; color: var(--cor-sucesso); margin-bottom: 1rem;" aria-hidden="true"></i>
                     <h4>Obrigado pelo seu feedback! 🎉</h4>
-                    <p class="text-muted">
+                    <p class="texto-muted">
                         Sua mensagem foi enviada com sucesso. Valorizamos muito sua opinião e
                         trabalharemos para implementar suas sugestões.
                     </p>
                 </div>
 
-                <div class="alert alert-success">
+                <div class="alerta alerta-sucesso">
                     <i class="fas fa-info-circle" aria-hidden="true"></i>
                     <strong>Próximos passos:</strong><br>
                     • Analisaremos seu feedback cuidadosamente<br>
@@ -598,7 +607,7 @@
                     • Implementaremos melhorias baseadas em suas sugestões
                 </div>
 
-                <button class="btn btn-primary" onclick="fecharModal('modal-feedback-sucesso')">
+                <button class="botao-acao botao-principal" onclick="fecharModal('modal-feedback-sucesso')">
                     <i class="fas fa-thumbs-up" aria-hidden="true"></i>
                     Perfeito!
                 </button>
@@ -606,7 +615,174 @@
         </div>
     </div>
 
-    <script src="./src/js/script.js"></script>
+    <!-- Modal de Sucesso Genérico -->
+    <div id="modal-sucesso" class="modal" role="dialog" aria-labelledby="titulo-modal-sucesso" aria-hidden="true">
+        <div class="conteudo-modal">
+            <div class="cabecalho-modal">
+                <h3 id="titulo-modal-sucesso" class="titulo-modal">
+                    <i class="fas fa-check-circle texto-sucesso" aria-hidden="true"></i>
+                    <span id="titulo-sucesso">Sucesso!</span>
+                </h3>
+                <button class="fechar" onclick="fecharModal('modal-sucesso')" aria-label="Fechar modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="texto-centro">
+                <div class="margem-baixo-lg">
+                    <i id="icone-sucesso" class="fas fa-check-circle"
+                        style="font-size: 4rem; color: var(--cor-sucesso); margin-bottom: 1rem;" aria-hidden="true"></i>
+                    <div id="mensagem-sucesso" class="texto-muted">
+                        Operação realizada com sucesso!
+                    </div>
+                </div>
+
+                <button class="botao-acao botao-principal" onclick="fecharModal('modal-sucesso')">
+                    <i class="fas fa-check" aria-hidden="true"></i>
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Erro -->
+    <div id="modal-erro" class="modal" role="dialog" aria-labelledby="titulo-modal-erro" aria-hidden="true">
+        <div class="conteudo-modal">
+            <div class="cabecalho-modal">
+                <h3 id="titulo-modal-erro" class="titulo-modal">
+                    <i class="fas fa-exclamation-triangle texto-perigo" aria-hidden="true"></i>
+                    <span id="titulo-erro">Atenção!</span>
+                </h3>
+                <button class="fechar" onclick="fecharModal('modal-erro')" aria-label="Fechar modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="texto-centro">
+                <div class="margem-baixo-lg">
+                    <i id="icone-erro" class="fas fa-exclamation-triangle"
+                        style="font-size: 4rem; color: var(--cor-perigo); margin-bottom: 1rem;" aria-hidden="true"></i>
+                    <div id="mensagem-erro" class="texto-muted">
+                        Ocorreu um erro. Tente novamente.
+                    </div>
+                </div>
+
+                <button class="botao-acao botao-perigo" onclick="fecharModal('modal-erro')">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div id="modal-confirmacao" class="modal" role="dialog" aria-labelledby="titulo-modal-confirmacao"
+        aria-hidden="true">
+        <div class="conteudo-modal">
+            <div class="cabecalho-modal">
+                <h3 id="titulo-modal-confirmacao" class="titulo-modal">
+                    <i class="fas fa-question-circle texto-aviso" aria-hidden="true"></i>
+                    <span id="titulo-confirmacao">Confirmar Ação</span>
+                </h3>
+                <button class="fechar" onclick="fecharModal('modal-confirmacao')" aria-label="Fechar modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="texto-centro">
+                <div class="margem-baixo-lg">
+                    <i id="icone-confirmacao" class="fas fa-question-circle"
+                        style="font-size: 4rem; color: var(--cor-aviso); margin-bottom: 1rem;" aria-hidden="true"></i>
+                    <div id="mensagem-confirmacao" class="texto-muted">
+                        Tem certeza que deseja continuar?
+                    </div>
+                </div>
+
+                <div class="flex espaco-sm justificar-centro">
+                    <button class="botao-acao botao-secundario" onclick="fecharModal('modal-confirmacao')">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                        Cancelar
+                    </button>
+                    <button id="botao-confirmar" class="botao-acao botao-principal" onclick="">
+                        <i class="fas fa-check" aria-hidden="true"></i>
+                        Confirmar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Prompt -->
+    <div id="modal-prompt" class="modal" role="dialog" aria-labelledby="titulo-modal-prompt" aria-hidden="true">
+        <div class="conteudo-modal">
+            <div class="cabecalho-modal">
+                <h3 id="titulo-modal-prompt" class="titulo-modal">
+                    <i class="fas fa-edit texto-primario" aria-hidden="true"></i>
+                    <span id="titulo-prompt">Editar Informação</span>
+                </h3>
+                <button class="fechar" onclick="fecharModal('modal-prompt')" aria-label="Fechar modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="formulario-prompt" onsubmit="confirmarPrompt(event)">
+                <div class="margem-baixo-lg">
+                    <div id="mensagem-prompt" class="texto-muted margem-baixo-md">
+                        Digite a nova informação:
+                    </div>
+                    <input type="text" id="input-prompt" class="campo-entrada" required>
+                </div>
+
+                <div class="flex espaco-sm justificar-fim">
+                    <button type="button" class="botao-acao botao-secundario" onclick="fecharModal('modal-prompt')">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                        Cancelar
+                    </button>
+                    <button type="submit" class="botao-acao botao-principal">
+                        <i class="fas fa-check" aria-hidden="true"></i>
+                        Confirmar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Duplo Prompt (para edição de gastos) -->
+    <div id="modal-duplo-prompt" class="modal" role="dialog" aria-labelledby="titulo-modal-duplo-prompt"
+        aria-hidden="true">
+        <div class="conteudo-modal">
+            <div class="cabecalho-modal">
+                <h3 id="titulo-modal-duplo-prompt" class="titulo-modal">
+                    <i class="fas fa-edit texto-primario" aria-hidden="true"></i>
+                    Editar Gasto
+                </h3>
+                <button class="fechar" onclick="fecharModal('modal-duplo-prompt')" aria-label="Fechar modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="formulario-duplo-prompt" onsubmit="confirmarDuploPrompt(event)">
+                <div class="grupo-campo-formulario">
+                    <label class="rotulo-campo" for="input-nome-gasto">Nome do Gasto</label>
+                    <input type="text" id="input-nome-gasto" class="campo-entrada" required>
+                </div>
+
+                <div class="grupo-campo-formulario">
+                    <label class="rotulo-campo" for="input-valor-gasto">Valor (R$)</label>
+                    <input type="number" id="input-valor-gasto" class="campo-entrada" step="0.01" min="0" required>
+                </div>
+
+                <div class="flex espaco-sm justificar-fim">
+                    <button type="button" class="botao-acao botao-secundario"
+                        onclick="fecharModal('modal-duplo-prompt')">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                        Cancelar
+                    </button>
+                    <button type="submit" class="botao-acao botao-principal">
+                        <i class="fas fa-save" aria-hidden="true"></i>
+                        Salvar Alterações
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./src/js/script.js" defer></script>
 </body>
 
 </html>
