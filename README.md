@@ -83,8 +83,8 @@ Estando em fase de aprofundamento nos estudos de JS, utilizei a IA para traduzir
 
 ## 🚀 Instalação e Uso
 
-### Opção 1: Uso Online (GitHub Pages)
-Acesse diretamente pela URL: https://stevan-moises.github.io/planilhaDeGastos/
+### Opção 1: Uso Online (GitHub Pages) ou (Vercel)
+Acesse diretamente pela URL: https://stevan-moises.github.io/planilhaDeGastos/   ---  https://planilha-de-gastos-three.vercel.app/
 
 ### Opção 2: Uso Local
 ```bash
